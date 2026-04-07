@@ -194,7 +194,8 @@ Hardship occurs
 
 For full details — original passage, healthy upgrade, applicable
 scenarios, contraindications, practice phrases — see
-`references/03-胜利十式详解.md` (Chinese; English version: TODO).
+`references-en/03-ten-victories-detailed.md`
+(or the Chinese version: `references/03-胜利十式详解.md`).
 
 ---
 
@@ -328,8 +329,23 @@ and use it.
 
 ## See Also
 
-- `SKILL.md` — Original Chinese version with full reference set
-- `references/01-原典考据.md` — Source citations from *The True Story of Ah Q*
-- `references/03-胜利十式详解.md` — Full ten-moves manual (Chinese)
-- `tests/scenarios.md` — Test cases (Chinese)
-- `AGENTS.md` — Contributor's guide (Chinese, partially applicable)
+**English knowledge base**:
+- `references-en/01-original-sources.md` — Lu Xun source citations + cultural notes
+- `references-en/02-psychological-mechanisms.md` — CBT / ACT / Stoicism / behavioral activation backing
+- `references-en/03-ten-victories-detailed.md` — Full Ten-Moves manual
+- `references-en/04-hardship-scenarios.md` — 30 representative scenarios + 4 red-line cases
+- `references-en/05-boundaries-and-taboos.md` — Five red lines + safety mode template for AI agents
+- `references-en/06-original-vs-upgraded.md` — Side-by-side comparison table
+
+**English testing**:
+- `tests/scenarios-en.md` — 15 test cases with 8-dimension rubric
+- `tests/llm_judge.py --lang en` — Auto LLM-as-judge for the English version
+
+**English contributor docs**:
+- `AGENTS-en.md` — Contributor guide and design philosophy red lines
+
+**Chinese counterparts** (primary, what Claude Code loads by default):
+- `SKILL.md` — Chinese main entry
+- `references/01-原典考据.md` through `references/06-原文对照.md`
+- `tests/scenarios.md`
+- `AGENTS.md`
