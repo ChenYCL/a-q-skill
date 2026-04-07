@@ -10,6 +10,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Skill-blueviolet)](https://claude.ai/code)
+[![Skills CLI](https://img.shields.io/badge/skills.sh-Compatible-green)](https://skills.sh)
 [![Skill Type](https://img.shields.io/badge/type-mental--health-green)](SKILL.md)
 [![Bilingual](https://img.shields.io/badge/lang-zh%20%7C%20en-orange)](SKILL-en.md)
 
@@ -86,8 +87,23 @@ Full manual: [`references-en/03-ten-victories-detailed.md`](references-en/03-ten
 
 ### Install (English version)
 
+**Recommended — via [`skills`](https://skills.sh) CLI** (one command,
+auto-installs to the right place for your agent):
+
 ```bash
-git clone https://github.com/<your>/a-q-skill.git ~/.claude/skills/a-q-skill
+# Install globally for Claude Code (or any supported agent)
+npx skills add ChenYCL/a-q-skill -g -a claude-code
+
+# Or install into the current project
+npx skills add ChenYCL/a-q-skill
+```
+
+Supports OpenCode, Claude Code, Codex, Cursor, and 40+ other agents.
+
+**Alternative — direct git clone**:
+
+```bash
+git clone https://github.com/ChenYCL/a-q-skill.git ~/.claude/skills/a-q-skill
 ```
 
 Then in Claude Code, trigger by saying:
@@ -343,9 +359,23 @@ the small person inside you who refuses to be killed by life.
 
 ## 安装
 
+**推荐：用 [`skills`](https://skills.sh) CLI 一键安装**（自动放到正确目录）：
+
+```bash
+# 全局安装到 Claude Code（或其他支持的 agent）
+npx skills add ChenYCL/a-q-skill -g -a claude-code
+
+# 或者只安装到当前项目
+npx skills add ChenYCL/a-q-skill
+```
+
+支持 Claude Code、OpenCode、Codex、Cursor 等 40+ agent。
+
+**或者：直接 git clone**：
+
 ```bash
 # 方式一：作为 Claude Code Skill 加载
-git clone https://github.com/<your>/a-q-skill.git ~/.claude/skills/a-q-skill
+git clone https://github.com/ChenYCL/a-q-skill.git ~/.claude/skills/a-q-skill
 
 # 方式二：直接把 SKILL.md 复制到你的 skills 目录
 cp SKILL.md ~/.claude/skills/a-q-skill/SKILL.md
@@ -471,10 +501,6 @@ MIT — 随便用，随便改。
 
 **阿Q用胜利法回避了现实，成了笑话。**<br>
 **我们用胜利法扛住了现实，活成了人。**
-
-<br>
-
-*老兄，今天先这样，明天再说。*
 
 <br>
 
