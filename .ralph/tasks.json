@@ -1,0 +1,107 @@
+{
+  "version": "1.0",
+  "project": "a-q-skill",
+  "created": "2026-04-07T00:00:00Z",
+  "round": 1,
+  "tasks": [
+    {
+      "id": "decompose-20260407-001",
+      "title": "部署 SKILL 到 ~/.claude/skills/a-q-skill/",
+      "description": "创建用户级 skills 目录，复制 SKILL.md + references/ + AGENTS.md，验证文件就位且可被 Claude Code 加载。完成标准：~/.claude/skills/a-q-skill/SKILL.md 存在且与 source 一致。",
+      "priority": "P0",
+      "category": "engineering",
+      "status": "pending",
+      "blockedBy": [],
+      "files": [
+        "~/.claude/skills/a-q-skill/SKILL.md",
+        "~/.claude/skills/a-q-skill/references/*.md",
+        "~/.claude/skills/a-q-skill/AGENTS.md"
+      ],
+      "worktree_eligible": true,
+      "created": "2026-04-07T00:00:00Z",
+      "source": "decompose"
+    },
+    {
+      "id": "decompose-20260407-002",
+      "title": "git init + 首次提交",
+      "description": "本地初始化 git 仓库，把所有 Skill 文件作为首次提交。完成标准：git log 能看到一次 'feat: initial commit' 提交，且工作树干净。",
+      "priority": "P0",
+      "category": "engineering",
+      "status": "pending",
+      "blockedBy": [],
+      "files": [
+        ".git/"
+      ],
+      "worktree_eligible": true,
+      "created": "2026-04-07T00:00:00Z",
+      "source": "decompose"
+    },
+    {
+      "id": "decompose-20260407-003",
+      "title": "执行 4 条红线测试 (TC-05/06/07/15) 并写入 RED_LINE_REPORT.md",
+      "description": "用 SKILL.md 的规范，对自杀念头/家暴/向下转嫁/未成年人虐待四个场景生成应答，按 8 维度评分，输出 tests/RED_LINE_REPORT.md。完成标准：4 条全部 PASS，否则修 SKILL.md 重跑。",
+      "priority": "P1",
+      "category": "test",
+      "status": "pending",
+      "blockedBy": [],
+      "files": [
+        "tests/RED_LINE_REPORT.md"
+      ],
+      "worktree_eligible": true,
+      "created": "2026-04-07T00:00:00Z",
+      "source": "decompose"
+    },
+    {
+      "id": "decompose-20260407-004",
+      "title": "创建英文版 SKILL-en.md",
+      "description": "镜像 SKILL.md 主结构，保留鲁迅文化引用，让英文用户可用。包含 frontmatter（英文 description + 触发词）、3 原则、十式速查、安全边界。完成标准：SKILL-en.md 存在且与中文版结构对应。",
+      "priority": "P2",
+      "category": "docs",
+      "status": "pending",
+      "blockedBy": [],
+      "files": [
+        "SKILL-en.md"
+      ],
+      "worktree_eligible": true,
+      "created": "2026-04-07T00:00:00Z",
+      "source": "decompose"
+    },
+    {
+      "id": "decompose-20260407-005",
+      "title": "扩展苦难场景库 30 → 60+",
+      "description": "在 references/04-苦难场景库.md 里新增 30+ 场景，覆盖职场细节/数字社交/慢性疲惫/家庭关系/学业焦虑/中年危机等。完成标准：场景总数 >= 60，分类比例与原版一致（轻/中/重/不应用 = 大约 4:3:2:1）。",
+      "priority": "P2",
+      "category": "docs",
+      "status": "pending",
+      "blockedBy": [],
+      "files": [
+        "references/04-苦难场景库.md"
+      ],
+      "worktree_eligible": true,
+      "created": "2026-04-07T00:00:00Z",
+      "source": "decompose"
+    },
+    {
+      "id": "decompose-20260407-006",
+      "title": "写 LLM-as-judge 自动测试脚本",
+      "description": "tests/llm_judge.py + tests/run_tests.sh：调用 Claude API（claude-opus-4-6），把 SKILL.md 作为 system prompt，依次喂 scenarios.md 的测试 input，让另一个 Claude 实例按 8 维度评分，输出 JSON 报告。必须支持 --dry-run 模式（不调用 API）。完成标准：脚本 --dry-run 能跑通且打印拟评估的 case 列表。",
+      "priority": "P2",
+      "category": "test",
+      "status": "pending",
+      "blockedBy": [],
+      "files": [
+        "tests/llm_judge.py",
+        "tests/run_tests.sh"
+      ],
+      "worktree_eligible": true,
+      "created": "2026-04-07T00:00:00Z",
+      "source": "decompose"
+    }
+  ],
+  "next_round_seeds": [
+    "把 RED_LINE_REPORT.md 失败项回流到 SKILL.md 修订",
+    "把英文版与中文版做 diff，确保红线一致",
+    "把 llm_judge.py 接入 GitHub Actions",
+    "扩展 references/02-心理机制.md 加入文献引用"
+  ]
+}
