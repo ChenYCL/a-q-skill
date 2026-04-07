@@ -25,6 +25,7 @@ WIP/
 # 开发侧产物（不入仓）
 .ralph/
 tests/RED_LINE_REPORT.md
+tests/BILINGUAL_CONSISTENCY_REPORT.md
 tests/reports/
 tests/.cache/
 
